@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine, Pearl?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffc3d6, #ffafcc, #ffc8dd);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            border: 3px solid #ff6b93;
+        }
+        
+        h1 {
+            color: #ff6b93;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .name-highlight {
+            color: #e75480;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        
+        .question {
+            font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .valentine-btn {
+            padding: clamp(14px, 3vw, 16px) clamp(35px, 6vw, 45px);
+            font-size: clamp(1.3rem, 4vw, 1.6rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            touch-action: manipulation;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+        
+        .yes-btn {
+            background-color: #ff6b93;
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .yes-btn:active {
+            background-color: #ff4d7d;
+            transform: scale(0.98);
+        }
+        
+        .yes-btn:hover {
+            background-color: #ff4d7d;
+            transform: scale(1.05);
+        }
+        
+        .no-btn {
+            background-color: #4a90e2;
+            color: white;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .no-btn:active {
+            background-color: #3a7bc8;
+            transform: scale(0.98);
+        }
+        
+        .message-container {
+            display: none;
+            background-color: #fffafc;
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 2px dashed #ff6b93;
+            animation: fadeIn 1.5s ease;
+            text-align: left;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .message-content {
+            font-size: clamp(1rem, 3.5vw, 1.15rem);
+            color: #333;
+            line-height: 1.7;
+            text-align: left;
+        }
+        
+        .message-content p {
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: border-left 0.3s ease;
+        }
+        
+        .message-content p:hover {
+            border-left: 3px solid #ffc2d1;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff6b93;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b93;
+            font-size: 22px;
+            opacity: 0.7;
+            z-index: 1;
+            animation: float 5s infinite ease-in-out;
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        .special-heart {
+            color: #e75480;
+            font-size: 28px;
+            opacity: 0.9;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(15deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+            padding: 0 15px;
+        }
+        
+        .hearts-count {
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            color: #ff6b93;
+            margin-bottom: 10px;
+        }
+        
+        .pearl-icon {
+            color: #a0e7ff;
+            text-shadow: 0 0 5px rgba(160, 231, 255, 0.7);
+            font-size: 1.3em;
+        }
+        
+        /* Mobile-specific optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                min-height: 160px;
+            }
+            
+            .valentine-btn {
+                width: 85%;
+                max-width: 280px;
+            }
+            
+            .heart {
+                font-size: 18px;
+            }
+            
+            .message-container {
+                padding: 20px 15px;
+                max-height: 60vh;
+            }
+            
+            .message-content {
+                font-size: 1.05rem;
+                line-height: 1.6;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 18px 12px;
+            }
+            
+            .valentine-btn {
+                width: 90%;
+                padding: 14px 25px;
+            }
+            
+            .message-content {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .message-content p {
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Small phone optimization */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .question {
+                font-size: 1.25rem;
+                margin-bottom: 25px;
+            }
+            
+            .valentine-btn {
+                font-size: 1.2rem;
+                padding: 12px 20px;
+            }
+            
+            .message-content {
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Landscape mode optimization */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            h1 {
+                margin-bottom: 10px;
+            }
+            
+            .question {
+                margin-bottom: 15px;
+            }
+            
+            .buttons-container {
+                flex-direction: row;
+                min-height: auto;
+                margin-bottom: 15px;
+            }
+            
+            .message-container {
+                max-height: 50vh;
+            }
+        }
+        
+        /* Custom scrollbar for message */
+        .message-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .message-container::-webkit-scrollbar-track {
+            background: #fff0f5;
+            border-radius: 10px;
+        }
+        
+        .message-container::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+        
+        /* Highlight effect for Pearl's name */
+        .highlight-pearl {
+            background: linear-gradient(120deg, #ffb6c1 0%, #ffb6c1 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+            transition: background-size 0.3s ease-in-out;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <div class="container">
+        <h1>To My <span class="name-highlight">Pearl</span> <i class="fas fa-gem pearl-icon"></i></h1>
+        <div class="question">Will you be my Valentine?</div>
+        
+        <div class="buttons-container">
+            <button class="valentine-btn yes-btn" id="yesBtn">
+                <i class="fas fa-heart"></i> Yes, absolutely!
+            </button>
+            <button class="valentine-btn no-btn" id="noBtn">
+                <i class="fas fa-times-circle"></i> No
+            </button>
+        </div>
+        
+        <div class="hearts-count" id="heartsCount">Hearts for Pearl: 0</div>
+        
+        <div class="message-container" id="messageContainer">
+            <div class="message-content" id="messageContent">
+                <!-- Message will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Made with <i class="fas fa-heart" style="color:#ff6b93;"></i> for my Pearl
+    </div>
+
+    <script>
+        // Your heartfelt message for Pearl
+        const messageForPearl = `
+            <p><span class="highlight-pearl">Pearl</span>… you have no idea how wide I’m smiling right now.</p>
+            
+            <p>Out of every person, every possibility, every choice you clicked yes on me.</p>
+            
+            <p>Even if I can’t be there in person, I want you to know this: my attention, my heart, and all my Valentine energy are completely yours.</p>
+            
+            <p>Distance doesn’t change the way I think about you  it just makes me miss you more and want you even more.</p>
+            
+            <p>On Valentine’s Day, even from miles away, I’ll be thinking about you  about your smile, the way you make things feel lighter, and how unreal it still feels that you choose me.</p>
+            
+            <p>I hope you feel how intentional this is, because I chose you just as clearly.</p>
+            
+            <p>So yeah… you’re officially my Valentine now <span class="special-heart">💘</span></p>
+            
+            <p>And even if I can’t hold your hand that day, just know I’m holding space for you in my heart and I can’t wait for the day distance won’t get a say anymore.</p>
+            
+            <p>Thank you for being you, <span class="highlight-pearl">Pearl</span>.</p>
+            
+            <p>I’m really, really glad it’s you 😌🤍</p>
+            
+            <div class="signature">
+                I love you sooo much my <span class="highlight-pearl">Pearlllllll</span> <i class="fas fa-heart" style="color:#ff6b93;"></i>
+            </div>
+        `;
+        
+        // Mobile detection
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        // Insert message into container
+        document.getElementById('messageContent').innerHTML = messageForPearl;
+        
+        // Create floating hearts
+        const heartsBg = document.getElementById('heartsBg');
+        let heartCount = 0;
+        const heartsCountElement = document.getElementById('heartsCount');
+        
+        function createHeart(isSpecial = false) {
+            if (heartCount >= (isMobile ? 12 : 20)) return;
+            
+            const heart = document.createElement('div');
+            heart.innerHTML = isSpecial ? '💖' : '❤️';
+            heart.classList.add('heart');
+            if (isSpecial) heart.classList.add('special-heart');
+            
+            // Random position
+            const leftPos = Math.random() * 100;
+            const topPos = Math.random() * 100;
+            const size = isMobile ? (isSpecial ? 25 : 18) : (isSpecial ? 35 : 24);
+            const duration = Math.random() * 8 + 12;
+            
+            heart.style.left = `${leftPos}%`;
+            heart.style.top = `${topPos}%`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.opacity = isSpecial ? 0.9 : (Math.random() * 0.5 + 0.3);
+            
+            // Random color for regular hearts
+            if (!isSpecial) {
+                const colors = ['#ff6b93', '#ff8fab', '#ffafcc', '#ffc2d1', '#e75480'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.color = randomColor;
+            }
+            
+            heartsBg.appendChild(heart);
+            heartCount++;
+            heartsCountElement.textContent = `Hearts for Pearl: ${heartCount}`;
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                    heartCount--;
+                    heartsCountElement.textContent = `Hearts for Pearl: ${heartCount}`;
+                }
+            }, duration * 1000);
+        }
+        
+        // Create initial hearts
+        for (let i = 0; i < (isMobile ? 6 : 10); i++) {
+            setTimeout(() => createHeart(), i * 300);
+        }
+        
+        // Create special hearts occasionally
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createHeart(true);
+            }
+        }, 4000);
+        
+        // Keep creating hearts periodically
+        setInterval(() => createHeart(), isMobile ? 2000 : 1500);
+        
+        // Handle the "No" button
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const messageContainer = document.getElementById('messageContainer');
+        const buttonsContainer = document.querySelector('.buttons-container');
+        const questionElement = document.querySelector('.question');
+        
+        function moveNoButton() {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            
+            const maxX = containerRect.width - buttonWidth - 30;
+            const maxY = containerRect.height - buttonHeight - 30;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            const texts = ['Try again!', 'Please say yes!', 'Not today!', 'Are you sure?', 'Think about it!'];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            noBtn.innerHTML = `<i class="fas fa-running"></i> ${randomText}`;
+            
+            const colors = ['#4a90e2', '#ff6b93', '#6b5b95', '#f8b195', '#c06c84'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            noBtn.style.backgroundColor = randomColor;
+            
+            // Create hearts when "No" is clicked
+            for (let i = 0; i < (isMobile ? 3 : 5); i++) {
+                setTimeout(() => createHeart(), i * 100);
+            }
+        }
+        
+        // Set up events based on device type
+        if (isTouchDevice) {
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                if (navigator.vibrate) navigator.vibrate(50);
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+        } else {
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('click', moveNoButton);
+        }
+        
+        // Handle the "Yes" button
+        function handleYesButton() {
+            // Show the message
+            messageContainer.style.display = 'block';
+            
+            // Hide the buttons
+            buttonsContainer.style.display = 'none';
+            
+            // Update the question
+            questionElement.innerHTML = 'You said YES! <i class="fas fa-heart" style="color:#ff6b93;"></i>';
+            questionElement.style.color = '#ff6b93';
+            questionElement.style.fontWeight = 'bold';
+            
+            // Create celebration hearts
+            const celebrationHearts = isMobile ? 15 : 25;
+            for (let i = 0; i < celebrationHearts; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = i % 5 === 0 ? '💖' : '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.color = i % 5 === 0 ? '#e75480' : '#ff6b93';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.zIndex = '8';
+                    heart.style.opacity = '0.9';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `float ${Math.random() * 4 + 3}s ease-in-out`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 4000);
+                }, i * 100);
+            }
+            
+            // Scroll to message on mobile
+            if (isMobile) {
+                setTimeout(() => {
+                    messageContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 500);
+            }
+            
+            // Vibration feedback on mobile
+            if (isTouchDevice && navigator.vibrate) {
+                navigator.vibrate([100, 50, 100, 50, 200]);
+            }
+            
+            // Create a shower of pearl emojis
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const pearl = document.createElement('div');
+                    pearl.innerHTML = '💎';
+                    pearl.style.position = 'fixed';
+                    pearl.style.fontSize = '28px';
+                    pearl.style.color = '#a0e7ff';
+                    pearl.style.left = `${Math.random() * 100}%`;
+                    pearl.style.top = '0';
+                    pearl.style.zIndex = '7';
+                    pearl.style.opacity = '0.8';
+                    pearl.style.animation = `float ${Math.random() * 3 + 2}s ease-in-out`;
+                    
+                    document.body.appendChild(pearl);
+                    
+                    setTimeout(() => {
+                        if (pearl.parentNode) {
+                            pearl.remove();
+                        }
+                    }, 3000);
+                }, i * 150);
+            }
+        }
+        
+        // Set up yes button event
+        if (isTouchDevice) {
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                handleYesButton();
+            });
+        } else {
+            yesBtn.addEventListener('click', handleYesButton);
+        }
+        
+        // Prevent zoom on double tap for mobile
+        document.addEventListener('dblclick', function(e) {
+            if (isTouchDevice) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+                noBtn.innerHTML = '<i class="fas fa-times-circle"></i> No';
+                noBtn.style.backgroundColor = '#4a90e2';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
